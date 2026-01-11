@@ -1,46 +1,68 @@
-# Getting Started with Create React App
+# Front-End Assignment
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Project Overview
+This project contains two main components as per the assignment:
 
-## Available Scripts
+1. **Tree View Component**
+2. **Kanban Board Component**
 
-In the project directory, you can run:
+Both are built using **React + TypeScript**, with clean structure and minimal styling.
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## 1. Tree View Component
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+### Features
+- Recursive tree rendering
+- Expand / collapse nodes
+- Lazy loading simulation using `setTimeout`
+- Add and delete node placeholders (delete shows confirmation)
+- Clean and reusable component structure
 
-### `npm test`
+### How it works
+- Each node is represented by a `TreeNode` component
+- Expand/collapse handled by local state
+- Lazy loading simulates API call on expanding a node
+- Add child node and delete node buttons trigger alert or confirmation (for demonstration)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Future Improvements
+- Fully implement add/delete logic with state lifting
+- Drag and drop support to reorder nodes
+- Integrate with real API for dynamic tree data
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 2. Kanban Board Component
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Features
+- Three columns: Todo, In Progress, Done
+- Add new cards
+- Delete cards
+- Inline editing of card title (double click)
+- Responsive layout: columns stack vertically on small screens
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### How it works
+- `KanbanBoard` maintains overall state of columns
+- `Column` component renders list of cards and provides add/delete functions
+- `Card` component supports inline editing and deletion
+- State updates automatically trigger UI re-render
 
-### `npm run eject`
+### Future Improvements
+- Drag & drop cards between columns
+- Persist state using localStorage or backend API
+- Enhanced styling for better UX
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+---
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Tech Stack
+- React
+- TypeScript
+- CSS (minimal)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+---
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Running the Project
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+1. Install dependencies:
+```bash
+npm install
